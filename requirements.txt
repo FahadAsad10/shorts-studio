@@ -1,5 +1,5 @@
 anthropic==2.16.0
 pydantic==2.13.5
 numpy==2.5.3
-pillow==13.0.0.post1
+pillow==13.0.0
 imageio-ffmpeg==0.8.2
