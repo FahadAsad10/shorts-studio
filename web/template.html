@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shorts Studio · live demo</title>
+<meta name="description" content="Turn any idea, article or podcast transcript into a captioned vertical short video in your browser. Free, no sign-up. By Fahad Asad.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fahadasad10.github.io/shorts-studio/">
+<meta property="og:title" content="Shorts Studio: ideas and podcasts into vertical videos">
+<meta property="og:description" content="Write a storyboard, preview animated captions and music, and download the video. Runs in your browser.">
+<meta property="og:image" content="https://fahadasad10.github.io/assets/shorts-studio.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b0b10; --panel: #13131b; --panel2: #191923; --line: #262634; --text: #ececf1; --muted: #9a9aab;
+  --accent: #7cffcb; --accent-ink: #08080f; --danger: #ff8f8f;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: #f5b971; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.bar { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 10px 16px; border-bottom: 1px solid var(--line); font-size: 14px; }
+.bar span { color: var(--muted); }
+header.hero { max-width: 1320px; margin: 0 auto; padding: 22px 16px 8px; }
+header.hero h1 { margin: 0; font-size: clamp(26px, 4vw, 38px); letter-spacing: -0.02em; font-weight: 800; }
+header.hero p { margin: 6px 0 0; color: var(--muted); max-width: 760px; line-height: 1.5; }
+main { max-width: 1320px; margin: 0 auto; padding: 16px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 20px; align-items: start; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 16px; min-width: 0; }
+.tabs { display: flex; gap: 6px; margin-bottom: 12px; background: var(--panel2); padding: 4px; border-radius: 12px; }
+.tabs button { flex: 1; border: 0; background: transparent; color: var(--muted); padding: 9px 8px; border-radius: 9px; font: 600 13px Inter, sans-serif; cursor: pointer; }
+.tabs button.on { background: var(--line); color: var(--text); }
+label { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 12px 0 6px; }
+textarea, input[type=text], select { width: 100%; background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; color: var(--text); padding: 10px 12px; font: 14px/1.5 Inter, sans-serif; }
+textarea { min-height: 150px; resize: vertical; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { border: 1px solid var(--line); background: var(--panel2); color: var(--text); padding: 7px 11px; border-radius: 999px; font: 600 12.5px Inter, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+.chip i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.chip.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.btn { border: 0; border-radius: 12px; padding: 11px 14px; font: 700 14px Inter, sans-serif; cursor: pointer; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.ghost { background: var(--panel2); color: var(--text); border: 1px solid var(--line); }
+.btn:disabled { opacity: .5; cursor: wait; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.row .btn { flex: 1 1 auto; }
+.hint { color: var(--muted); font-size: 12.5px; line-height: 1.5; margin-top: 10px; }
+.stage { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.phone { width: min(360px, 86vw); aspect-ratio: 9 / 16; border-radius: 30px; overflow: hidden; border: 1px solid #2c2c3a; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 8px #101017; background: #000; position: relative; }
+.phone canvas { width: 100%; height: 100%; display: block; }
+.controls { width: min(360px, 86vw); display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; }
+.controls input[type=range] { width: 100%; accent-color: var(--accent); }
+.round { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--accent); color: var(--accent-ink); font-size: 18px; cursor: pointer; }
+.time { font: 600 12px ui-monospace, monospace; color: var(--muted); min-width: 74px; text-align: right; }
+.toggles { width: min(360px, 86vw); display: flex; gap: 14px; justify-content: center; color: var(--muted); font-size: 13px; }
+.toggles input { accent-color: var(--accent); }
+.scene { background: var(--panel2); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; margin-bottom: 8px; }
+.scene.now { border-color: var(--accent); }
+.scene .top { display: flex; justify-content: space-between; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+.scene .top select { width: auto; padding: 3px 6px; font-size: 12px; border-radius: 8px; }
+.scene input[type=text] { font-weight: 700; padding: 7px 9px; }
+.scene textarea { min-height: 54px; margin-top: 6px; padding: 7px 9px; font-size: 13px; }
+.meta { font-size: 13px; color: var(--muted); line-height: 1.5; }
+.meta b { color: var(--text); }
+.clip { background: var(--panel2); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; margin-top: 8px; cursor: pointer; }
+.clip:hover { border-color: var(--accent); }
+.clip .score { float: right; font-weight: 800; color: var(--accent); }
+.clip small { color: var(--muted); display: block; margin-top: 4px; }
+.progress { width: min(360px, 86vw); height: 6px; background: var(--panel2); border-radius: 6px; overflow: hidden; display: none; }
+.progress div { height: 100%; width: 0; background: var(--accent); }
+h3 { margin: 0 0 8px; font-size: 15px; }
+footer { max-width: 1320px; margin: 0 auto; padding: 8px 16px 40px; color: var(--muted); font-size: 12.5px; }
+@media (max-width: 1080px) { main { grid-template-columns: 1fr; } .stage { order: -1; } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <a href="../">← Fahad Asad</a>
+  <span>Free, runs in your browser. Nothing is uploaded.</span>
+  <a href="https://github.com/FahadAsad10/shorts-studio" target="_blank" rel="noopener">Source on GitHub ↗</a>
+</div>
+<header class="hero">
+  <h1>Shorts Studio</h1>
+  <p>Paste an idea, a blog post or a podcast transcript. Get a vertical short with a hook, animated captions and an original music bed, ready for TikTok, Reels and YouTube Shorts.</p>
+</header>
+<main>
+  <section class="panel" aria-label="Input">
+    <div class="tabs" role="tablist">
+      <button class="on" data-tab="write" role="tab">✍️ Idea or article</button>
+      <button data-tab="clips" role="tab">✂️ Podcast to clips</button>
+    </div>
+    <div id="tab-write">
+      <label for="sample">Start from a sample</label>
+      <select id="sample"></select>
+      <label for="source">…or paste your own idea or text</label>
+      <textarea id="source" placeholder="e.g. Why most people quit the gym in February. Motivation fades after about 3 weeks. Habits last longer than motivation…"></textarea>
+      <div class="row"><button class="btn primary" id="write">Write the storyboard</button></div>
+      <p class="hint">In this free demo a simple rule-based writer turns your text into scenes. The full app uses Claude to write the hook and script (run it locally with an API key). Samples were written in advance.</p>
+    </div>
+    <div id="tab-clips" hidden>
+      <label for="srt">Transcript (.srt) of a long video</label>
+      <textarea id="srt" style="min-height:190px"></textarea>
+      <div class="row">
+        <button class="btn primary" id="find">Find the best clips</button>
+        <label class="btn ghost" style="margin:0;text-transform:none;letter-spacing:0;font-size:14px;color:var(--text)">Open .srt<input type="file" id="srtfile" accept=".srt,.txt" hidden></label>
+      </div>
+      <div id="cliplist"></div>
+      <p class="hint">Scores every 20-60 second window for a hook in the first line, concrete numbers, a complete ending and a good length. Click a clip to turn it into a short. The sample is a fictional interview.</p>
+    </div>
+    <label>Style</label>
+    <div class="chips" id="styles"></div>
+    <label for="handle">Your handle</label>
+    <input type="text" id="handle" value="@yourbrand" maxlength="30">
+  </section>
+
+  <section class="stage" aria-label="Preview">
+    <div class="phone"><canvas id="cv" width="720" height="1280" aria-label="Video preview"></canvas></div>
+    <div class="controls">
+      <button class="round" id="play" aria-label="Play">▶</button>
+      <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Seek">
+      <span class="time" id="time">0.0 / 0.0s</span>
+    </div>
+    <div class="toggles">
+      <label style="margin:0;text-transform:none;letter-spacing:0;font-size:13px"><input type="checkbox" id="music" checked> Music</label>
+      <label style="margin:0;text-transform:none;letter-spacing:0;font-size:13px"><input type="checkbox" id="voice"> Voice preview</label>
+    </div>
+    <div class="progress" id="prog"><div></div></div>
+    <div class="row" style="width:min(360px,86vw);margin-top:0">
+      <button class="btn primary" id="export">⬇ Download video</button>
+    </div>
+    <div class="row" style="width:min(360px,86vw);margin-top:0">
+      <button class="btn ghost" id="json">Storyboard JSON</button>
+      <button class="btn ghost" id="srtout">Captions .srt</button>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Storyboard">
+    <h3 id="title">Storyboard</h3>
+    <div class="meta" id="meta"></div>
+    <div id="scenes" style="margin-top:12px"></div>
+    <label>Post caption</label>
+    <div class="meta" id="caption"></div>
+  </section>
+</main>
+<footer>Downloads record the video with music in real time (about as long as the video). The voice preview uses your browser's built-in voice and is not included in the download. For MP4 at 1080×1920 with your own voiceover, render the storyboard JSON with the Python CLI: <code>python -m shorts_studio render storyboard.json --hd --voice voice.wav</code>.</footer>
+
+<script>
+const SAMPLES = /*SAMPLES*/;
+const SAMPLE_SRT = /*SRT*/;
+
+// ------------------------------------------------------------ themes (same as styles.py)
+const THEMES = {
+  aurora: { base: [8,8,16], orbs: [[88,70,255],[0,200,190],[190,60,255]], accent: [124,255,203], ink: [8,8,16], text: [245,245,250], muted: [170,170,190], chords: [[57,60,64,67],[53,57,60,64],[48,52,55,60],[55,59,62,67]] },
+  sunset: { base: [14,7,10], orbs: [[255,94,58],[255,170,60],[200,40,110]], accent: [255,200,87], ink: [20,8,8], text: [255,246,238], muted: [210,180,170], chords: [[53,57,60,64],[55,59,62,65],[57,60,64,67],[52,55,59,64]] },
+  ocean:  { base: [5,10,18], orbs: [[20,110,255],[0,210,255],[60,60,200]], accent: [110,220,255], ink: [4,12,24], text: [238,246,255], muted: [160,185,210], chords: [[50,54,57,62],[52,55,59,62],[47,50,54,57],[45,52,55,59]] },
+  forest: { base: [6,12,9], orbs: [[40,170,100],[170,210,80],[20,110,90]], accent: [190,240,120], ink: [8,16,10], text: [240,250,240], muted: [165,195,170], chords: [[55,59,62,66],[52,55,59,62],[50,54,57,62],[57,60,64,67]] },
+  mono:   { base: [9,9,11], orbs: [[120,120,140],[70,70,90],[160,160,175]], accent: [255,255,255], ink: [9,9,11], text: [245,245,247], muted: [160,160,170], chords: [[57,60,64,67],[55,59,62,65],[53,57,60,64],[52,55,59,64]] },
+};
+const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${Math.max(0, Math.min(1, a))})`;
+const easeOut = x => { x = Math.min(Math.max(x, 0), 1); return 1 - Math.pow(1 - x, 3); };
+
+// ------------------------------------------------------------ timing (same as render.py)
+const sceneDuration = s => Math.round(Math.min(7.5, Math.max(2.2, s.narration.split(/\s+/).filter(Boolean).length / 2.6 + 0.6)) * 100) / 100;
+function wordTimes(text, start, end) {
+  const words = text.split(/\s+/).filter(Boolean);
+  const weights = words.map(w => w.length + 2 + (/[,.;:!?]$/.test(w) ? 3 : 0));
+  const total = weights.reduce((a, b) => a + b, 0);
+  let t = start;
+  return words.map((w, i) => { const d = (end - start) * weights[i] / total; const o = { text: w, start: t, end: t + d }; t += d; return o; });
+}
+function chunks(words, size = 4) {
+  const out = []; let cur = [];
+  for (const w of words) { cur.push(w); if (cur.length >= size || /[,.;:!?…]$/.test(w.text)) { out.push(cur); cur = []; } }
+  if (cur.length) out.push(cur);
+  return out;
+}
+function timeline(board) {
+  const durs = board.scenes.map(sceneDuration); const starts = []; let acc = 0;
+  for (const d of durs) { starts.push(acc); acc += d; }
+  return { starts, durs, total: acc };
+}
+function sceneAt(tl, t) {
+  for (let i = 0; i < tl.starts.length; i++) if (t < tl.starts[i] + tl.durs[i]) return [i, t - tl.starts[i]];
+  const i = tl.starts.length - 1; return [i, tl.durs[i]];
+}
+function countUp(stat, p) {
+  const m = stat.trim().match(/^([^\d]*)(\d[\d,]*\.?\d*)(.*)$/);
+  if (!m) return stat;
+  const raw = m[2].replace(/,/g, ''); const v = parseFloat(raw);
+  const dec = raw.includes('.') ? raw.split('.')[1].length : 0;
+  let shown = (v * easeOut(p)).toFixed(dec);
+  if (m[2].includes(',')) shown = Number(shown).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  return m[1] + shown + m[3];
+}
+function toSrt(board) {
+  const tl = timeline(board); let n = 1; const lines = [];
+  const ts = x => { const ms = Math.round(x * 1000); const p = (v, l = 2) => String(v).padStart(l, '0'); return `${p(Math.floor(ms / 3600000))}:${p(Math.floor(ms / 60000) % 60)}:${p(Math.floor(ms / 1000) % 60)},${p(ms % 1000, 3)}`; };
+  board.scenes.forEach((s, i) => {
+    for (const g of chunks(wordTimes(s.narration, tl.starts[i] + 0.15, tl.starts[i] + tl.durs[i] - 0.25)))
+      lines.push(`${n++}\n${ts(g[0].start)} --> ${ts(g[g.length - 1].end)}\n${g.map(w => w.text).join(' ')}\n`);
+  });
+  return lines.join('\n');
+}
+
+// ------------------------------------------------------------ offline writer (same rules as writer.py)
+const STOP = new Set(("a an the and or but if then so to of in on for with at by from as is are was were be been it its this that these those you your we our they their i me my he she his her them do does did not no can will just than very more most into out up about over also have has had what which who when where why how all any each").split(' '));
+const NUMBER = /(?:[€$£]\s?)?\d[\d,.]*\s?(?:%|percent|°C|min(?:utes)?|hours?|days?|weeks?|months?|years?|k\b|m\b|x\b)?/i;
+function sentences(text) {
+  text = text.replace(/\s+/g, ' ').trim();
+  return text.split(/(?<=[.!?])\s+(?=[A-Z0-9"'“€$£])/).map(s => s.trim()).filter(s => s.split(' ').length >= 3);
+}
+function headline(s, limit = 6) {
+  const words = s.replace(/["“”]/g, '').replace(/[.!?]+$/, '').split(' ');
+  if (words.length <= limit) return words.join(' ');
+  const keep = words.filter(w => !STOP.has(w.toLowerCase().replace(/[,;:]$/, '')));
+  return (keep.length ? keep : words).slice(0, limit).join(' ').replace(/[,;:]$/, '');
+}
+function emphasis(s) {
+  const words = s.split(' ').map(w => w.replace(/^[,.;:!?"'()]+|[,.;:!?"'()]+$/g, ''));
+  const c = [...new Set(words.filter(w => w && !STOP.has(w.toLowerCase()) && (w.length >= 6 || /\d/.test(w))))];
+  c.sort((a, b) => (/\d/.test(b) - /\d/.test(a)) || (b.length - a.length));
+  return c.slice(0, 2);
+}
+const trim = (s, n = 28) => { const w = s.split(' '); return w.length <= n ? s : w.slice(0, n).join(' ').replace(/[,;:]$/, '') + '…'; };
+function offlineStoryboard(source, style, handle) {
+  let ss = sentences(source);
+  if (!ss.length) {
+    const topic = source.trim().replace(/[.?!]+$/, '') || 'Your topic';
+    ss = [`Here is the one thing most people get wrong about ${topic.toLowerCase()}.`, 'Start small, with a single step you can take today.', 'Repeat it until it feels automatic, then add the next step.', 'Track what changes so you can see that it works.'];
+  }
+  const picked = ss.slice(0, 6); const hook = picked[0];
+  const scenes = [{ headline: headline(hook), narration: trim(hook), visual: 'title', stat: null, emphasis: emphasis(hook) }];
+  for (const s of picked.slice(1)) {
+    const m = s.match(NUMBER); const hasStat = !!(m && /\d/.test(m[0]) && m[0].trim().length >= 2);
+    const quote = /^["“]/.test(s) || s.split(' ').length <= 9;
+    scenes.push({ headline: headline(s), narration: trim(s.replace(/^["“”]+|["“”]+$/g, '')), visual: hasStat ? 'stat' : (quote ? 'quote' : 'point'), stat: hasStat ? m[0].trim() : null, emphasis: emphasis(s) });
+  }
+  scenes.push({ headline: 'Follow for more', narration: 'Follow for more ideas like this.', visual: 'cta', stat: null, emphasis: ['Follow'] });
+  const tags = [...new Set((source.match(/[A-Za-z]{5,}/g) || []).map(w => w.toLowerCase()).filter(w => !STOP.has(w)))].slice(0, 4);
+  return { title: headline(hook, 8), hook, style, handle, scenes: scenes.slice(0, 9), caption: trim(hook, 30), hashtags: tags.length ? tags : ['shorts'] };
+}
+
+// ------------------------------------------------------------ clip finder (same rules as clips.py)
+function parseSrt(text) {
+  const out = [];
+  for (const block of text.replace(/\r\n/g, '\n').trim().split(/\n\s*\n/)) {
+    const lines = block.trim().split('\n').filter(l => l.trim());
+    for (let k = 0; k < lines.length; k++) {
+      const m = lines[k].match(/(\d+):(\d+):(\d+)[,.](\d+)\s*-->\s*(\d+):(\d+):(\d+)[,.](\d+)/);
+      if (m) {
+        const g = m.slice(1).map(Number);
+        const body = lines.slice(k + 1).join(' ').replace(/<[^>]+>/g, '').trim();
+        if (body) out.push({ start: g[0] * 3600 + g[1] * 60 + g[2] + g[3] / 1000, end: g[4] * 3600 + g[5] * 60 + g[6] + g[7] / 1000, text: body });
+        break;
+      }
+    }
+  }
+  return out;
+}
+const HOOK = /\b(why|how|secret|mistake|never|always|nobody|everyone|truth|actually|stop|biggest|worst|best|surprising|wrong|the reason|here's|imagine|what if)\b/gi;
+const STRONG = /\b(love|hate|scared|crazy|insane|changed|failed|lost|won|quit|fired|broke|million)\b/gi;
+function scoreWindow(win) {
+  const first = win[0].text; const text = win.map(c => c.text).join(' ');
+  const dur = win[win.length - 1].end - win[0].start; const why = []; let s = 40;
+  const hooks = (first.match(HOOK) || []).length;
+  if (first.trim().endsWith('?') || hooks) { s += 18; why.push('opens with a hook'); }
+  if (hooks >= 2) s += 10;
+  if (/^(and|but|so|because|which|that)\b/i.test(first.trim())) { s -= 15; why.push('starts mid-thought'); }
+  if (/^(okay|ok|well|thanks|thank you|welcome|um|uh)\b/i.test(first.trim())) { s -= 20; why.push('slow start'); }
+  const nums = (text.match(/\d/g) || []).length;
+  if (nums) { s += Math.min(12, 3 * nums); why.push('has concrete numbers'); }
+  const strong = (text.match(STRONG) || []).length;
+  if (strong) { s += Math.min(10, 4 * strong); why.push('emotional language'); }
+  if (/[.!?]$/.test(win[win.length - 1].text.trim())) { s += 8; why.push('ends on a full sentence'); } else s -= 10;
+  s -= Math.abs(dur - 38) * 0.4;
+  return [Math.round(Math.max(0, Math.min(100, s))), why];
+}
+function findClips(cues, k = 3, minLen = 20, maxLen = 60) {
+  const cands = [];
+  for (let i = 0; i < cues.length; i++) for (let j = i; j < cues.length; j++) {
+    const dur = cues[j].end - cues[i].start; if (dur > maxLen) break;
+    if (dur >= minLen) { const [sc, why] = scoreWindow(cues.slice(i, j + 1)); cands.push({ sc, i, j, why }); }
+  }
+  cands.sort((a, b) => (b.sc - a.sc) || (a.i - b.i));
+  const picked = [];
+  for (const c of cands) {
+    const a = cues[c.i].start, b = cues[c.j].end;
+    if (picked.some(p => a < p.end && b > p.start)) continue;
+    const title = cues[c.i].text.replace(/[^\w\s'%€$-]/g, '').split(/\s+/).slice(0, 7).join(' ');
+    picked.push({ start: a, end: b, title, why: c.why.join(', ') || 'steady pacing', score: c.sc, cues: cues.slice(c.i, c.j + 1) });
+    if (picked.length === k) break;
+  }
+  return picked.sort((x, y) => y.score - x.score);
+}
+
+// ------------------------------------------------------------ renderer (same layout as render.py)
+const cv = document.getElementById('cv'); const ctx = cv.getContext('2d');
+const W = cv.width, H = cv.height, S = W / 1080;
+const font = (px, bold = true) => `${bold ? 800 : 600} ${Math.round(px)}px Inter, system-ui, sans-serif`;
+function wrap(text, f, maxW) {
+  ctx.font = f; const lines = []; let cur = '';
+  for (const w of text.split(' ')) { const tr = (cur + ' ' + w).trim(); if (ctx.measureText(tr).width <= maxW || !cur) cur = tr; else { lines.push(cur); cur = w; } }
+  if (cur) lines.push(cur); return lines;
+}
+function fit(text, maxW, start, min, maxLines) {
+  for (let size = start; size > min; size -= 4) {
+    const f = font(size); const lines = wrap(text, f, maxW); ctx.font = f;
+    if (lines.length <= maxLines && lines.every(l => ctx.measureText(l).width <= maxW)) return [size, lines];
+  }
+  return [min, wrap(text, font(min), maxW)];
+}
+function roundRect(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill(); }
+function drawFrame(board, tl, t) {
+  const th = THEMES[board.style] || THEMES.aurora;
+  const [i, lt] = sceneAt(tl, t); const sc = board.scenes[i]; const dur = tl.durs[i];
+  // background
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = rgba(th.base, 1); ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = 'lighter';
+  th.orbs.forEach((c, k) => {
+    const ph = k * 2.1 + i * 0.6;
+    const cx = W * (0.5 + 0.38 * Math.sin(t * 0.23 + ph));
+    const cy = H * (0.30 + 0.45 * ((k + 1) / 3) + 0.08 * Math.cos(t * 0.31 + ph));
+    const r = W * (0.55 + 0.12 * Math.sin(t * 0.4 + k)) * 1.6;
+    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+    g.addColorStop(0, rgba(c, 0.42)); g.addColorStop(0.45, rgba(c, 0.16)); g.addColorStop(1, rgba(c, 0));
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  });
+  ctx.globalCompositeOperation = 'source-over';
+  const v = ctx.createRadialGradient(W / 2, H / 2, H * 0.25, W / 2, H / 2, H * 0.75);
+  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.55)');
+  ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  // chrome: story progress bars + handle
+  const n = board.scenes.length, x0 = 54 * S, top = 60 * S, gap = 10 * S, seg = (W - 2 * x0 - gap * (n - 1)) / n;
+  for (let k = 0; k < n; k++) {
+    const x = x0 + k * (seg + gap); ctx.fillStyle = rgba(th.text, 0.22); roundRect(x, top, seg, 7 * S, 4 * S);
+    const p = k < i ? 1 : (k === i ? Math.min(1, lt / dur) : 0);
+    if (p > 0) { ctx.fillStyle = rgba(th.text, 0.9); roundRect(x, top, Math.max(7 * S, seg * p), 7 * S, 4 * S); }
+  }
+  ctx.fillStyle = rgba(th.accent, 0.95); ctx.beginPath(); ctx.arc(x0 + 23 * S, top + 57 * S, 23 * S, 0, Math.PI * 2); ctx.fill();
+  ctx.font = font(34 * S, false); ctx.fillStyle = rgba(th.text, 0.92); ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.fillText(board.handle, x0 + 62 * S, top + 38 * S);
+  // scene
+  const fadeIn = easeOut(lt / 0.35); const fadeOut = i === n - 1 ? 1 : Math.min(1, (dur - lt) / 0.22);
+  const a = Math.max(0, Math.min(fadeIn, fadeOut)); const rise = (1 - easeOut(lt / 0.45)) * 60 * S;
+  const maxW = W * 0.84, cx = W / 2; ctx.textAlign = 'center';
+  const shadowText = (txt, x, y, color, off = 4) => { ctx.fillStyle = `rgba(0,0,0,${0.35 * a})`; ctx.fillText(txt, x + off * 0.75 * S, y + off * S); ctx.fillStyle = color; ctx.fillText(txt, x, y); };
+  if (sc.visual === 'stat' && sc.stat) {
+    const [hs, lines] = fit(sc.headline, maxW, 64 * S, 40 * S, 2); let y = H * 0.25 + rise;
+    ctx.font = font(hs); ctx.fillStyle = rgba(th.muted, a); for (const l of lines) { ctx.fillText(l, cx, y); y += hs * 1.15; }
+    const [ss] = fit(sc.stat, maxW, 250 * S, 110 * S, 1); ctx.font = font(ss);
+    shadowText(countUp(sc.stat, lt / 0.9), cx, y + 30 * S, rgba(th.accent, a));
+  } else if (sc.visual === 'cta') {
+    const [hs, lines] = fit(sc.headline, maxW, 104 * S, 60 * S, 3); let y = H * 0.30 + rise; ctx.font = font(hs);
+    ctx.fillStyle = rgba(th.text, a); for (const l of lines) { ctx.fillText(l, cx, y); y += hs * 1.08; }
+    const pulse = 1 + 0.04 * Math.sin(lt * 6), bw = 400 * S * pulse, bh = 104 * S * pulse, by = y + 50 * S;
+    ctx.fillStyle = rgba(th.accent, a); roundRect(cx - bw / 2, by, bw, bh, bh / 2);
+    ctx.font = font(46 * S); ctx.fillStyle = rgba(th.ink, a); ctx.textBaseline = 'middle'; ctx.fillText('Follow', cx, by + bh / 2);
+    ctx.textBaseline = 'top'; ctx.font = font(40 * S, false); ctx.fillStyle = rgba(th.muted, a); ctx.fillText(board.handle, cx, by + bh + 40 * S);
+  } else {
+    const big = sc.visual === 'title';
+    const [hs, lines] = fit(sc.headline, maxW, (big ? 128 : 104) * S, 58 * S, 4);
+    let y = H * (big ? 0.36 : 0.34) - lines.length * hs * 1.08 / 2 + rise;
+    if (sc.visual === 'point') {
+      const num = board.scenes.slice(0, i + 1).filter(s => s.visual === 'point').length;
+      ctx.font = font(76 * S); ctx.fillStyle = rgba(th.accent, a); ctx.fillText(String(num).padStart(2, '0'), cx, y - 120 * S);
+    }
+    if (sc.visual === 'quote') { ctx.font = font(220 * S); ctx.fillStyle = rgba(th.accent, a * 0.9); ctx.fillText('“', cx, y - 170 * S); }
+    ctx.font = font(hs); for (const l of lines) { shadowText(l, cx, y, rgba(th.text, a)); y += hs * 1.08; }
+    if (big) { const bar = 220 * S * easeOut((lt - 0.2) / 0.5); ctx.fillStyle = rgba(th.accent, a); roundRect(cx - bar / 2, y + 26 * S, Math.max(0.1, bar), 12 * S, 6 * S); }
+  }
+  // captions
+  const groups = chunks(wordTimes(sc.narration, 0.15, dur - 0.25));
+  const g = groups.find(gr => gr[0].start <= lt && lt < gr[gr.length - 1].end + 0.12);
+  if (g) {
+    let size = 62 * S; ctx.font = font(size); let space = ctx.measureText(' ').width + 10 * S;
+    let widths = g.map(w => ctx.measureText(w.text).width); let total = widths.reduce((p, q) => p + q, 0) + space * (g.length - 1);
+    if (total > W * 0.9) { size = 50 * S; ctx.font = font(size); space = ctx.measureText(' ').width + 10 * S; widths = g.map(w => ctx.measureText(w.text).width); total = widths.reduce((p, q) => p + q, 0) + space * (g.length - 1); }
+    const emph = new Set((sc.emphasis || []).map(e => e.toLowerCase().replace(/[,.!?]/g, '')));
+    const pop = easeOut((lt - g[0].start) / 0.18);
+    let x = (W - total) / 2; const y = H * 0.64 + (1 - pop) * 18 * S;
+    ctx.textAlign = 'left';
+    g.forEach((w, k) => {
+      const now = w.start <= lt && lt < w.end; const key = w.text.toLowerCase().replace(/[,.!?;:…"]/g, '');
+      let color = emph.has(key) ? th.accent : th.text;
+      if (now) { ctx.fillStyle = rgba(th.accent, 0.95); roundRect(x - 11 * S, y - 10 * S, widths[k] + 22 * S, size + 16 * S, 14 * S); color = th.ink; }
+      else { ctx.fillStyle = `rgba(0,0,0,${0.55 * pop})`; ctx.fillText(w.text, x + 3 * S, y + 4 * S); }
+      ctx.fillStyle = rgba(color, now ? 1 : pop); ctx.fillText(w.text, x, y);
+      x += widths[k] + space;
+    });
+  }
+}
+
+// ------------------------------------------------------------ music bed (same recipe as audio.py)
+const SR = 44100; const midi = n => 440 * Math.pow(2, (n - 69) / 12);
+function musicBed(duration, th, transitions) {
+  const n = Math.floor(duration * SR) + SR / 2, out = new Float32Array(n);
+  const beat = 60 / 96, bar = beat * 4, ch = th.chords;
+  for (let b = 0; b <= Math.ceil(duration / bar); b++) {
+    const notes = ch[b % ch.length], s0 = Math.floor(b * bar * SR), s1 = Math.min(n, Math.floor(((b + 1) * bar + 0.6) * SR));
+    if (s0 >= n) break;
+    for (let k = s0; k < s1; k++) {
+      const t = k / SR - b * bar, env = Math.min(1, t / 0.5) * Math.min(1, Math.max(0, (bar + 0.6 - t) / 0.6));
+      let v = 0; for (const note of notes) { const f = midi(note - 12); v += Math.sin(2 * Math.PI * f * t) + 0.5 * Math.sin(2 * Math.PI * f * 1.003 * t + 1); }
+      out[k] += 0.05 * env * v;
+    }
+  }
+  const step = beat / 2, pat = [0, 2, 1, 3, 2, 1, 3, 2];
+  for (let k = 0; k < Math.floor(duration / step); k++) {
+    const chord = ch[Math.floor(k * step / bar) % ch.length], f = midi(chord[pat[k % 8]] + 12), s0 = Math.floor(k * step * SR), s1 = Math.min(n, s0 + 0.6 * SR);
+    for (let j = s0; j < s1; j++) { const t = j / SR - k * step; out[j] += 0.035 * Math.exp(-t * 7) * Math.sin(2 * Math.PI * f * t); }
+  }
+  for (let k = Math.floor(bar / beat); k < Math.floor(duration / beat); k++) {
+    const s0 = Math.floor(k * beat * SR), s1 = Math.min(n, s0 + 0.25 * SR);
+    for (let j = s0; j < s1; j++) { const t = j / SR - k * beat; out[j] += 0.12 * Math.exp(-t * 18) * Math.sin(2 * Math.PI * (52 + 60 * Math.exp(-t * 30)) * t); }
+  }
+  let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647 * 2 - 1; };
+  for (const at of transitions) {
+    const s0 = Math.max(0, Math.floor((at - 0.25) * SR)), len = Math.min(n - s0, Math.floor(0.5 * SR)); let acc = 0; const buf = [];
+    for (let j = 0; j < len; j++) { const x = rnd(); buf.push(x); acc += x; if (buf.length > 24) acc -= buf.shift(); const env = Math.pow(Math.sin(Math.PI * j / len), 2); out[s0 + j] += 0.25 * env * acc / 24; }
+  }
+  const len = Math.floor(duration * SR), res = out.subarray(0, len), fade = Math.floor(0.8 * SR); let peak = 1e-9;
+  for (let j = 0; j < fade && j < len; j++) { res[j] *= j / fade; res[len - 1 - j] *= j / fade; }
+  for (let j = 0; j < len; j++) peak = Math.max(peak, Math.abs(res[j]));
+  for (let j = 0; j < len; j++) res[j] = res[j] / peak * 0.5;
+  return res;
+}
+
+// ------------------------------------------------------------ app state + UI
+const $ = id => document.getElementById(id);
+let board = structuredClone(SAMPLES[0]); let tl = timeline(board);
+let playing = false, t0 = 0, offset = 0, raf = 0, audioCtx = null, musicSrc = null, musicBuf = null, musicKey = '', lastScene = -1, recording = false;
+
+function setBoard(b) { stop(); board = b; tl = timeline(board); offset = 0; renderEditor(); paint(0); }
+function paint(t) {
+  drawFrame(board, tl, t);
+  $('scrub').value = Math.round(t / tl.total * 1000);
+  $('time').textContent = `${t.toFixed(1)} / ${tl.total.toFixed(1)}s`;
+  const [i] = sceneAt(tl, t);
+  document.querySelectorAll('.scene').forEach((el, k) => el.classList.toggle('now', k === i));
+  if (playing && i !== lastScene) { lastScene = i; speak(board.scenes[i].narration); }
+}
+function ensureAudio() {
+  audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+  const key = JSON.stringify([board.style, tl.durs]);
+  if (key !== musicKey) {
+    const data = musicBed(tl.total, THEMES[board.style] || THEMES.aurora, tl.starts.slice(1));
+    musicBuf = audioCtx.createBuffer(1, data.length, SR); musicBuf.copyToChannel(data, 0); musicKey = key;
+  }
+}
+function startMusic(at, dest) {
+  if (!$('music').checked && !dest) return;
+  ensureAudio(); musicSrc = audioCtx.createBufferSource(); musicSrc.buffer = musicBuf;
+  const gain = audioCtx.createGain(); gain.gain.value = $('music').checked ? 1 : 0;
+  musicSrc.connect(gain); gain.connect(audioCtx.destination); if (dest) gain.connect(dest);
+  musicSrc.start(0, Math.min(at, tl.total - 0.05));
+}
+function speak(text) {
+  if (!$('voice').checked || !('speechSynthesis' in window) || recording) return;
+  speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = 1.05; speechSynthesis.speak(u);
+}
+function play(dest) {
+  if (playing) return; if (offset >= tl.total - 0.05) offset = 0;
+  playing = true; lastScene = -1; $('play').textContent = '❚❚';
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  startMusic(offset, dest); t0 = performance.now() - offset * 1000;
+  const loop = () => {
+    const t = (performance.now() - t0) / 1000;
+    if (t >= tl.total) { offset = tl.total; paint(tl.total - 0.001); stop(); return; }
+    paint(t); raf = requestAnimationFrame(loop);
+  };
+  raf = requestAnimationFrame(loop);
+}
+function stop() {
+  if (!playing) return; playing = false; cancelAnimationFrame(raf); $('play').textContent = '▶';
+  offset = Math.min(tl.total, (performance.now() - t0) / 1000);
+  if (musicSrc) { try { musicSrc.stop(); } catch (e) {} musicSrc = null; }
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+}
+$('play').onclick = () => playing ? stop() : play();
+$('scrub').oninput = e => { const was = playing; stop(); offset = e.target.value / 1000 * tl.total; paint(offset); if (was) play(); };
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function renderEditor() {
+  $('title').textContent = board.title;
+  $('meta').innerHTML = `<b>${board.scenes.length}</b> scenes · <b>${tl.total.toFixed(1)}s</b> · hook: “${esc(board.hook)}”`;
+  $('caption').innerHTML = `${esc(board.caption)}<br>${board.hashtags.map(h => '#' + esc(h)).join(' ')}`;
+  $('scenes').innerHTML = board.scenes.map((s, i) => `
+    <div class="scene" data-i="${i}">
+      <div class="top"><span>Scene ${i + 1} · ${sceneDuration(s).toFixed(1)}s</span>
+        <select data-k="visual">${['title', 'point', 'stat', 'quote', 'cta'].map(v => `<option ${v === s.visual ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
+      <input type="text" data-k="headline" value="${esc(s.headline)}" aria-label="Headline">
+      ${s.visual === 'stat' ? `<input type="text" data-k="stat" value="${esc(s.stat || '')}" placeholder="Number, e.g. 73%" style="margin-top:6px" aria-label="Stat">` : ''}
+      <textarea data-k="narration" aria-label="Narration">${esc(s.narration)}</textarea>
+    </div>`).join('');
+  document.querySelectorAll('.scene').forEach(el => el.querySelectorAll('[data-k]').forEach(inp => {
+    inp.addEventListener(inp.tagName === 'SELECT' ? 'change' : 'input', () => {
+      const i = +el.dataset.i; board.scenes[i][inp.dataset.k] = inp.value;
+      if (inp.dataset.k === 'visual' && inp.value === 'stat' && !board.scenes[i].stat) board.scenes[i].stat = (board.scenes[i].narration.match(NUMBER) || ['1'])[0];
+      tl = timeline(board); musicKey = '';
+      if (inp.tagName === 'SELECT') renderEditor();
+      offset = tl.starts[i] + 0.6; paint(offset);
+    });
+  }));
+}
+
+// style chips + handle
+$('styles').innerHTML = Object.entries(THEMES).map(([k, v]) => `<button class="chip" data-s="${k}"><i style="background:${rgba(v.accent, 1)}"></i>${k}</button>`).join('');
+const markStyle = () => document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.s === board.style));
+$('styles').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; board.style = b.dataset.s; musicKey = ''; markStyle(); paint(offset); };
+$('handle').oninput = e => { board.handle = e.target.value || '@yourbrand'; paint(offset); };
+
+// samples + writer
+$('sample').innerHTML = SAMPLES.map((s, i) => `<option value="${i}">${esc(s.title)}</option>`).join('');
+$('sample').onchange = e => { const b = structuredClone(SAMPLES[+e.target.value]); b.handle = $('handle').value || b.handle; setBoard(b); markStyle(); };
+$('write').onclick = () => {
+  const text = $('source').value.trim(); if (!text) { $('source').focus(); return; }
+  setBoard(offlineStoryboard(text, board.style, $('handle').value || '@yourbrand')); markStyle();
+};
+
+// tabs
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  $('tab-write').hidden = b.dataset.tab !== 'write'; $('tab-clips').hidden = b.dataset.tab !== 'clips';
+});
+
+// clips
+$('srt').value = SAMPLE_SRT;
+$('srtfile').onchange = async e => { const f = e.target.files[0]; if (f) $('srt').value = await f.text(); };
+const fmt = x => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}`;
+$('find').onclick = () => {
+  const cues = parseSrt($('srt').value);
+  if (!cues.length) { $('cliplist').innerHTML = '<p class="hint">No subtitle lines found. Paste an .srt file.</p>'; return; }
+  const clips = findClips(cues, 3);
+  $('cliplist').innerHTML = clips.map((c, k) => `<div class="clip" data-k="${k}"><span class="score">${c.score}</span><b>${esc(c.title)}</b>
+    <small>${fmt(c.start)}–${fmt(c.end)} · ${(c.end - c.start).toFixed(0)}s · ${esc(c.why)}</small></div>`).join('');
+  document.querySelectorAll('.clip').forEach(el => el.onclick = () => {
+    const c = clips[+el.dataset.k];
+    const b = offlineStoryboard(c.cues.map(q => q.text).join(' '), board.style, $('handle').value || '@yourbrand');
+    b.title = c.title; setBoard(b); markStyle();
+  });
+};
+
+// downloads
+function download(name, blob) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+const slug = () => board.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'short';
+$('json').onclick = () => download(`${slug()}.json`, new Blob([JSON.stringify(board, null, 1)], { type: 'application/json' }));
+$('srtout').onclick = () => download(`${slug()}.srt`, new Blob([toSrt(board)], { type: 'text/plain' }));
+$('export').onclick = () => {
+  if (!window.MediaRecorder || !cv.captureStream) { alertBox('Your browser cannot record video. Try Chrome, Edge or Firefox on a computer.'); return; }
+  stop(); ensureAudio(); if (audioCtx.state === 'suspended') audioCtx.resume();
+  const dest = audioCtx.createMediaStreamDestination();
+  const stream = new MediaStream([...cv.captureStream(30).getVideoTracks(), ...dest.stream.getAudioTracks()]);
+  const types = ['video/mp4;codecs=avc1,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+  const mime = types.find(t => MediaRecorder.isTypeSupported(t)) || '';
+  const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6_000_000 });
+  const parts = []; rec.ondataavailable = e => e.data.size && parts.push(e.data);
+  rec.onstop = () => {
+    recording = false; $('export').disabled = false; $('export').textContent = '⬇ Download video'; $('prog').style.display = 'none';
+    const type = rec.mimeType || 'video/webm'; download(`${slug()}.${type.includes('mp4') ? 'mp4' : 'webm'}`, new Blob(parts, { type }));
+  };
+  recording = true; $('export').disabled = true; $('export').textContent = 'Recording… keep this tab open'; $('prog').style.display = 'block';
+  offset = 0; rec.start(250); play(dest);
+  const watch = setInterval(() => {
+    const p = Math.min(1, offset >= tl.total ? 1 : (performance.now() - t0) / 1000 / tl.total);
+    $('prog').firstElementChild.style.width = (p * 100).toFixed(1) + '%';
+    if (!playing) { clearInterval(watch); setTimeout(() => rec.stop(), 200); }
+  }, 100);
+};
+function alertBox(msg) { $('meta').innerHTML = `<span style="color:var(--danger)">${esc(msg)}</span>`; }
+
+document.fonts.ready.then(() => { renderEditor(); markStyle(); paint(0); });
+renderEditor(); markStyle(); paint(0);
+</script>
+</body>
+</html>

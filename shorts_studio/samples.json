@@ -1,0 +1,326 @@
+[
+ {
+  "title": "Compound interest in 30 seconds",
+  "hook": "€200 a month can turn into a quarter of a million.",
+  "style": "aurora",
+  "handle": "@yourbrand",
+  "scenes": [
+   {
+    "headline": "€200 a month",
+    "narration": "Put away two hundred euros a month and leave it alone for thirty years.",
+    "visual": "title",
+    "emphasis": [
+     "thirty",
+     "years"
+    ]
+   },
+   {
+    "headline": "You put in €72k",
+    "narration": "That's seventy two thousand euros of your own money over the whole thirty years.",
+    "visual": "stat",
+    "stat": "€72k",
+    "emphasis": [
+     "own",
+     "money"
+    ]
+   },
+   {
+    "headline": "At 7% a year…",
+    "narration": "At a seven percent yearly return, compounded monthly, it grows to about two hundred forty four thousand.",
+    "visual": "stat",
+    "stat": "€244k",
+    "emphasis": [
+     "compounded",
+     "forty",
+     "four"
+    ]
+   },
+   {
+    "headline": "Time does the work",
+    "narration": "More than two thirds of that final number is growth, not money you saved.",
+    "visual": "point",
+    "emphasis": [
+     "two",
+     "thirds"
+    ]
+   },
+   {
+    "headline": "Waiting costs the most",
+    "narration": "Start ten years later and you end up with less than half. The best year to start was earlier. The next best is now.",
+    "visual": "quote",
+    "emphasis": [
+     "half",
+     "now"
+    ]
+   },
+   {
+    "headline": "Save this for later",
+    "narration": "Follow for one money idea a day, explained in under a minute.",
+    "visual": "cta",
+    "emphasis": [
+     "Follow"
+    ]
+   }
+  ],
+  "caption": "The maths behind €200 a month for 30 years. Returns aren't guaranteed, but time in the market matters more than timing it.",
+  "hashtags": [
+   "personalfinance",
+   "investing",
+   "compoundinterest",
+   "moneytips"
+  ]
+ },
+ {
+  "title": "Why your coffee tastes bitter",
+  "hook": "Your coffee isn't bad. Your water is too hot.",
+  "style": "sunset",
+  "handle": "@yourbrand",
+  "scenes": [
+   {
+    "headline": "Bitter coffee?",
+    "narration": "If your coffee tastes bitter, the beans are usually not the problem.",
+    "visual": "title",
+    "emphasis": [
+     "bitter"
+    ]
+   },
+   {
+    "headline": "Boiling water burns it",
+    "narration": "Water straight off the boil pulls out harsh compounds too fast. Let the kettle rest for thirty seconds.",
+    "visual": "point",
+    "emphasis": [
+     "harsh",
+     "thirty"
+    ]
+   },
+   {
+    "headline": "Aim for 90-96°C",
+    "narration": "Most brewing guides aim for ninety to ninety six degrees. Hot enough to extract, not enough to scorch.",
+    "visual": "stat",
+    "stat": "93°C",
+    "emphasis": [
+     "ninety",
+     "six"
+    ]
+   },
+   {
+    "headline": "Grind coarser",
+    "narration": "Still bitter? Grind a little coarser. Finer grinds extract faster and go bitter sooner.",
+    "visual": "point",
+    "emphasis": [
+     "coarser"
+    ]
+   },
+   {
+    "headline": "Sour means the opposite",
+    "narration": "If it turns sour, you went too far. Go a touch finer or a little hotter.",
+    "visual": "point",
+    "emphasis": [
+     "sour",
+     "finer"
+    ]
+   },
+   {
+    "headline": "Try it tomorrow",
+    "narration": "Follow for more small fixes that make a big difference.",
+    "visual": "cta",
+    "emphasis": [
+     "Follow"
+    ]
+   }
+  ],
+  "caption": "Two tiny changes for less bitter coffee: cooler water and a coarser grind.",
+  "hashtags": [
+   "coffee",
+   "coffeetips",
+   "homebarista",
+   "brewing"
+  ]
+ },
+ {
+  "title": "Reply to leads in 5 minutes",
+  "hook": "The fastest reply usually wins the client.",
+  "style": "ocean",
+  "handle": "@yourbrand",
+  "scenes": [
+   {
+    "headline": "Who replies first wins",
+    "narration": "When someone asks three businesses for a quote, the first good reply usually gets the call.",
+    "visual": "title",
+    "emphasis": [
+     "first"
+    ]
+   },
+   {
+    "headline": "Most reply too late",
+    "narration": "Many small businesses answer new enquiries hours later, or the next day. By then the lead has moved on.",
+    "visual": "point",
+    "emphasis": [
+     "hours",
+     "later"
+    ]
+   },
+   {
+    "headline": "Set a 5-minute goal",
+    "narration": "Aim to send a short, personal reply within five minutes during working hours.",
+    "visual": "stat",
+    "stat": "5 min",
+    "emphasis": [
+     "five",
+     "minutes"
+    ]
+   },
+   {
+    "headline": "Use a template",
+    "narration": "Keep three ready replies: one for prices, one for availability, one to book a call. Personalise one line.",
+    "visual": "point",
+    "emphasis": [
+     "three",
+     "Personalise"
+    ]
+   },
+   {
+    "headline": "Automate the first pass",
+    "narration": "An AI assistant can sort enquiries and draft the reply, so you only check and press send.",
+    "visual": "quote",
+    "emphasis": [
+     "draft",
+     "send"
+    ]
+   },
+   {
+    "headline": "Follow for more",
+    "narration": "Follow for practical growth tips for small businesses.",
+    "visual": "cta",
+    "emphasis": [
+     "Follow"
+    ]
+   }
+  ],
+  "caption": "Speed to lead is the cheapest growth hack there is. Here's how to reply in five minutes without living in your inbox.",
+  "hashtags": [
+   "smallbusiness",
+   "sales",
+   "leadgeneration",
+   "automation"
+  ]
+ },
+ {
+  "title": "The 2-minute rule",
+  "hook": "One rule that kills procrastination.",
+  "style": "forest",
+  "handle": "@yourbrand",
+  "scenes": [
+   {
+    "headline": "The 2-minute rule",
+    "narration": "If a task takes less than two minutes, do it now instead of writing it down.",
+    "visual": "title",
+    "emphasis": [
+     "two",
+     "now"
+    ]
+   },
+   {
+    "headline": "Small tasks pile up",
+    "narration": "Unanswered messages and tiny chores take more energy to track than to finish.",
+    "visual": "point",
+    "emphasis": [
+     "energy"
+    ]
+   },
+   {
+    "headline": "Start for 2 minutes",
+    "narration": "For bigger tasks, commit to just two minutes. Starting is the hardest part.",
+    "visual": "stat",
+    "stat": "2 min",
+    "emphasis": [
+     "Starting",
+     "hardest"
+    ]
+   },
+   {
+    "headline": "Momentum takes over",
+    "narration": "Once you've started, carrying on feels easier than stopping.",
+    "visual": "quote",
+    "emphasis": [
+     "easier"
+    ]
+   },
+   {
+    "headline": "Try it today",
+    "narration": "Follow for more simple habits that actually stick.",
+    "visual": "cta",
+    "emphasis": [
+     "Follow"
+    ]
+   }
+  ],
+  "caption": "Do it now if it takes less than two minutes. Start for two minutes if it doesn't.",
+  "hashtags": [
+   "productivity",
+   "habits",
+   "procrastination",
+   "selfimprovement"
+  ]
+ },
+ {
+  "title": "Sleep better tonight",
+  "hook": "Three free changes for better sleep.",
+  "style": "mono",
+  "handle": "@yourbrand",
+  "scenes": [
+   {
+    "headline": "Sleep better tonight",
+    "narration": "Three free changes that help most people fall asleep faster.",
+    "visual": "title",
+    "emphasis": [
+     "free",
+     "faster"
+    ]
+   },
+   {
+    "headline": "1. Same wake-up time",
+    "narration": "Wake up at the same time every day, weekends too. Your body clock loves routine.",
+    "visual": "point",
+    "emphasis": [
+     "same",
+     "routine"
+    ]
+   },
+   {
+    "headline": "2. Morning daylight",
+    "narration": "Get outside light within an hour of waking. It helps set your rhythm for the night.",
+    "visual": "point",
+    "emphasis": [
+     "light"
+    ]
+   },
+   {
+    "headline": "3. Cool, dark room",
+    "narration": "A cool, dark bedroom helps. Many people sleep best at around eighteen degrees.",
+    "visual": "stat",
+    "stat": "18°C",
+    "emphasis": [
+     "cool",
+     "dark"
+    ]
+   },
+   {
+    "headline": "Not medical advice",
+    "narration": "If poor sleep lasts for weeks, talk to a doctor. Follow for more everyday health habits.",
+    "visual": "cta",
+    "emphasis": [
+     "doctor",
+     "Follow"
+    ]
+   }
+  ],
+  "caption": "Three free sleep habits: a fixed wake-up time, morning light and a cool, dark room.",
+  "hashtags": [
+   "sleep",
+   "health",
+   "wellness",
+   "habits"
+  ]
+ }
+]

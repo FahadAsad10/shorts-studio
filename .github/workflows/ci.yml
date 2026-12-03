@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install -r requirements-dev.txt
+      - name: Lint
+        run: ruff check . && ruff format --check .
+      - name: Tests (writer, renderer, music, clip finder, browser build)
+        run: pytest -q
+      - name: Render a sample short
+        run: python -m shorts_studio sample 4 -o out/sample.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sample-short
+          path: out/
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build image
+        run: docker build -t shorts-studio .
+      - name: Smoke test (render inside the container)
+        run: |
+          mkdir -p out && chmod 777 out
+          docker run --rm -v "$PWD/out:/work" shorts-studio make "Three ways to sleep better. Keep a fixed wake-up time. Get morning daylight. Keep your room cool at 18 degrees." --offline -o short.mp4
+          test -s out/short.mp4 && test -s out/short.srt
